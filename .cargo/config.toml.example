@@ -1,0 +1,7 @@
+# Optional: use rsproxy.cn sparse mirror for faster crate downloads in China.
+# Copy this file to .cargo/config.toml to enable it.
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"

@@ -1,0 +1,33 @@
+[package]
+name = "ds-tunnel"
+version = "0.1.0"
+edition = "2021"
+description = "VS Code-like resilient reverse tunnel and streaming HTTPS proxy for the DeepSeek API"
+license = "MIT"
+readme = "README.md"
+authors = ["zqaking"]
+repository = "https://github.com/zqaking/ds-tunnel"
+keywords = ["ssh", "tunnel", "reverse-proxy", "deepseek", "streaming"]
+categories = ["command-line-utilities", "network-programming"]
+
+[dependencies]
+anyhow = "1"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["full"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "http2", "native-tokio", "ring", "tls12", "logging"] }
+hyper-util = { version = "0.1", features = ["tokio", "client-legacy", "http1", "http2"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+toml = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
